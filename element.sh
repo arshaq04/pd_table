@@ -11,7 +11,7 @@ fi
 # fool proof
 # If the argument input to your element.sh script doesn't exist as an atomic_number, symbol, or name in the database
 # the only output should be 'I could not find that element in the database.'
-ELEMENT_EXISTS=$($PSQL "SELECT * FROM elements WHERE atomic_number = $1 OR symbol = $1 OR name = $1")
+ELEMENT_EXISTS=$($PSQL "SELECT * FROM elements WHERE atomic_number::TEXT = '$1' OR symbol = '$1' OR name = '$1'")
 if [[  $# == 1 ]]
 then
   if [[ -z $ELEMENT_EXISTS ]]
