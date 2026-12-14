@@ -28,6 +28,12 @@ else
   ATOMIC_NUMBER=$($PSQL "SELECT atomic_number FROM elements WHERE name = '$1'")
 fi
 
+if [[ -z $ATOMIC_NUMBER ]]
+then
+  echo "I could not find that element in the database."
+  exit
+fi
+
 TYPE=$($PSQL "SELECT type FROM types JOIN properties ON types.type_id = properties.type_id WHERE atomic_number = $ATOMIC_NUMBER;")
 ATOMIC_MASS=$($PSQL "SELECT atomic_mass FROM properties WHERE atomic_number = $ATOMIC_NUMBER")
 MELTING=$($PSQL "SELECT melting_point_celsius FROM properties WHERE atomic_number = $ATOMIC_NUMBER")
