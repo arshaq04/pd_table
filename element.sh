@@ -34,6 +34,8 @@ then
   exit
 fi
 
+NAME=$($PSQL "SELECT name FROM elements WHERE atomic_number = $ATOMIC_NUMBER")
+SYMBOL=$($PSQL "SELECT symbol FROM elements WHERE atomic_number = $ATOMIC_NUMBER")
 TYPE=$($PSQL "SELECT type FROM types JOIN properties ON types.type_id = properties.type_id WHERE atomic_number = $ATOMIC_NUMBER;")
 ATOMIC_MASS=$($PSQL "SELECT atomic_mass FROM properties WHERE atomic_number = $ATOMIC_NUMBER")
 MELTING=$($PSQL "SELECT melting_point_celsius FROM properties WHERE atomic_number = $ATOMIC_NUMBER")
@@ -42,3 +44,5 @@ BOILING=$($PSQL "SELECT boiling_point_celsius FROM properties WHERE atomic_numbe
 # will print out
 # atomic number, name, symbol, type, atomic mass, melting, boiling
 
+
+The element with atomic number 1 is Hydrogen (H). It's a nonmetal, with a mass of 1.008 amu. Hydrogen has a melting point of -259.1 celsius and a boiling point of -252.9 celsius.
